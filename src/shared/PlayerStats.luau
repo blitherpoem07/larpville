@@ -13,6 +13,7 @@ return table.freeze({
 	CurrentLocation = "CurrentLocation",
 	-- Photos in the camera roll (count only). Server-set.
 	PhotoCount = "PhotoCount",
+	PostCount = "PostCount",
 	-- Current job shift, all server-set ("" / 0 when off shift).
 	JobId = "JobId",
 	JobStep = "JobStep", -- "pickup" | "park" | "wait"
@@ -23,3 +24,4 @@ return table.freeze({
 	-- "loading" | "ready" | "unsaved" (Studio without API access: progress is not kept)
 	DataStatus = "DataStatus",
 })
+

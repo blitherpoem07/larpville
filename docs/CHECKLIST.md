@@ -45,7 +45,8 @@ Status: `[x]` done and tested in Studio · `[~]` built, test pending · `[ ]` no
 
 ## Phase 4 to 7
 
-- [ ] InstaLARP (feed, profile, stories, trending, sponsorships, notifications, TextService filtering)
+- [~] InstaLARP camera roll, publish, follower rewards, saved profile, same-server feed and preset captions; schema v2 migration (Studio test pending)
+- [ ] InstaLARP stories, trending, sponsorships, notifications (custom text would need Roblox filtering)
 - [ ] Inventory, rentals, watches, cars, clothing, leaderboards
 - [ ] Polish, audio, performance, multiplayer and dupe testing
 - [ ] Future destinations
@@ -55,3 +56,4 @@ Status: `[x]` done and tested in Studio · `[~]` built, test pending · `[ ]` no
 - ConfigService live tuning: economy stays in `Config/` for now; overlay ConfigService for live values later.
 - RTBF: keys use `User_<UserId>`. Register the `User_{UserId}` template in Creator Hub > Data Stores Manager when going live.
 - Name and brands: "Maybach" and "Nobu" are real trademarks. Review the game name and in-game names before publishing.
+

@@ -3,6 +3,7 @@
 --   Camera  -> photo mode viewfinder; the shutter asks the server to take the shot
 --   Wallet  -> live stats the server publishes (cash, clout, followers, rank, photos)
 --   Jobs    -> current shift, or where to find work
+--   InstaLARP -> camera roll, published profile and server-local feed
 -- Input goes through the Input Action System (keyboard, gamepad and touch bindings).
 -- Photos are game records kept by the server; nothing here captures the screen.
 local Players = game:GetService("Players")
@@ -20,6 +21,7 @@ local PlayerStats = require(ReplicatedStorage.Shared.PlayerStats)
 local Progression = require(ReplicatedStorage.Shared.Progression)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Theme = require(ReplicatedStorage.Shared.UI.Theme)
+local InstaLARPPage = require(script.Parent.InstaLARPPage)
 
 local player = Players.LocalPlayer
 local make, text, corner, stroke = Build.make, Build.text, Build.corner, Build.stroke
@@ -117,6 +119,9 @@ local function showPage(name: string)
 	end
 	backButton.Visible = name ~= "home"
 	header.Text = if name == "home" then "" else string.upper(name)
+	if name == "instalarp" then
+		InstaLARPPage.open()
+	end
 end
 
 local function walletRow(parent: Instance, order: number, key: string, label: string)
@@ -186,7 +191,7 @@ local function buildPhone()
 	backButton = make("TextButton", {
 		Name = "Back",
 		Position = UDim2.fromOffset(18, 40),
-		Size = UDim2.fromOffset(70, 26),
+		Size = UDim2.fromOffset(52, 26),
 		BackgroundTransparency = 1,
 		Text = "< Back",
 		TextXAlignment = Enum.TextXAlignment.Left,
@@ -238,6 +243,11 @@ local function buildPhone()
 		showPage("jobs")
 	end).Parent = home
 
+	appTile("InstaLARP", "IL", 4, function()
+		showPage("instalarp")
+	end).Parent = home
+	InstaLARPPage.build(page("instalarp"), function() PhoneController.enterPhotoMode() end)
+
 	-- Wallet
 	local wallet = page("wallet")
 	make("UIPadding", { PaddingLeft = UDim.new(0, 16), PaddingRight = UDim.new(0, 16) }).Parent = wallet
@@ -264,7 +274,17 @@ local function buildPhone()
 	})
 	jobsBody.Parent = jobs
 
+	local scale = make("UIScale", { Scale = 1 })
+	scale.Parent = phone
+	local function fit()
+		local size = gui.AbsoluteSize
+		if size.X > 0 and size.Y > 0 then
+			scale.Scale = math.clamp(math.min((size.X - 32) / PHONE_W, (size.Y - 104) / PHONE_H), 0.35, 1)
+		end
+	end
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 	phone.Parent = gui
+	fit()
 	showPage("home")
 end
 
@@ -436,6 +456,8 @@ local function refreshJobs()
 			`{Format.cash(job.PayPerTask)} + {job.XPPerTask} LARP XP per car, up to {job.MaxTasksPerShift} cars a shift.`
 		)
 		table.insert(lines, "Clock in at the stand outside Kazu.")
+		table.insert(lines, "\n<b>YOUR FIRST POST</b>")
+		table.insert(lines, "Visit the fountain plaza or a boutique. Open Camera, take a shot, close the camera, then open InstaLARP and publish it.")
 	end
 	jobsBody.Text = table.concat(lines, "\n")
 end
@@ -590,6 +612,7 @@ function PhoneController.init()
 end
 
 function PhoneController.start()
+	InstaLARPPage.start()
 	for _, name in
 		{
 			PlayerStats.Cash,
@@ -618,3 +641,4 @@ function PhoneController.start()
 end
 
 return PhoneController
+
