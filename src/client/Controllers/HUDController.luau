@@ -293,6 +293,8 @@ local function onNotify(payload: any)
 			then `+{Format.cash(payload.Cash)} rank bonus`
 			else nil
 		showToast(`RANK UP · RANK {tostring(payload.Rank)}`, payload.Title, detail)
+	elseif payload.Kind == "Discovered" and type(payload.Name) == "string" and type(payload.XP) == "number" then
+		showToast(`DISCOVERED · +{Format.compact(payload.XP)} LARP XP`, payload.Name, "New spot for your feed")
 	end
 end
 

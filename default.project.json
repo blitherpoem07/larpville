@@ -38,6 +38,9 @@
       "$ignoreUnknownInstances": true,
       "UnitTest": {
         "$path": "tests"
+      },
+      "MB_Tools": {
+        "$path": "tools"
       }
     }
   }

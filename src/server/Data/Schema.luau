@@ -22,6 +22,8 @@ local TEMPLATE = {
 	Inventory = { starter_phone = true, starter_outfit = true },
 	OwnedProperties = { starter_apartment = true },
 	UnlockedLocations = { beverly_hills = true },
+	-- Named places visited at least once: { [locationId] = true }.
+	DiscoveredLocations = {},
 	-- { [opportunityId] = { Count = n, LastAt = unixTime } }
 	CompletedOpportunities = {},
 	Stats = { JobsCompleted = 0, PostsPublished = 0, CashEarned = 0, PlaytimeSeconds = 0 },

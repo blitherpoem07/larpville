@@ -23,9 +23,14 @@ Status: `[x]` done and tested in Studio · `[~]` built, test pending · `[ ]` no
 
 ## Phase 2: Beverly Hills map
 
-- [ ] Main street, starter apartments, mansion district
-- [ ] Dealership, watch boutique, clothing store, nightclub, restaurant, valet
-- [ ] Spawn points and interaction anchors (tags)
+- [x] Main street, starter apartments, mansion district (generator: `tools/BuildBeverlyHills.luau`)
+- [x] Dealership, watch boutique, clothing store, nightclub, restaurant, valet
+- [x] Spawn point (tag `MB_Spawn`) and location zones (tag `MB_Zone`, attribute `LocationId`)
+- [x] LocationService: server-side zone polling, `CurrentLocation` attribute, one-time discovery XP
+- [x] Location title banner and "Discovered" toast
+- [x] Playtest: spawn on Rodeo, discovery XP paid once per place, 69/69 tests
+- [ ] Performance pass (1063 parts; check on a low-end device with the Device Simulator)
+- [ ] Interior detail for shops (Phase 3 adds the job and LARP interactions)
 
 ## Phase 3: jobs, LARP opportunities, phone camera
 

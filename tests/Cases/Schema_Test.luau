@@ -20,6 +20,7 @@ return function(t)
 		expect.truthy(p.UnlockedLocations.beverly_hills)
 		expect.equal(type(p.CompletedOpportunities), "table")
 		expect.equal(type(p.Stats), "table")
+		expect.equal(type(p.DiscoveredLocations), "table")
 	end)
 
 	-- Each call returns an independent copy.

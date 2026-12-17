@@ -19,6 +19,7 @@ local ORDER = {
 	"EconomyService",
 	"ProgressionService",
 	"SpawnService",
+	"LocationService",
 	"DevService", -- Studio-only hooks; inert on live servers
 }
 
