@@ -35,3 +35,14 @@ Official references:
 - Report completed tasks, failures and next steps here or in focused follow-up documents.
 
 No implementation or local AI installation is implied by this agenda. Hardware and tool access are pending verification.
+
+## Required reading before implementation — external UI skills and Obsidian
+- [ ] Read [ForgeGUI alternatives and skill candidates](FORGEGUI_ALTERNATIVES.md). Review SyphoDev's Roblox UI skill first, then the grok-studio Roblox UI skill, Anthropic frontend-design, figrbx and the Roblox Studio Claude skill. Inspect licenses, dependencies, scripts and permissions, and request approval before installation. These are candidates, not yet approved or installed.
+- [ ] **Open the existing LARPVILLE Obsidian vault before designing or changing the game.** The user says it already contains references. Ask for the vault path if it is not known, or use an already approved connection. Do not create a competing vault or overwrite existing notes.
+- [ ] Review existing reference images/videos, notes and design decisions in Obsidian. Record which references were actually accessible, and ask for missing files if needed rather than inventing their contents.
+- [ ] Use Obsidian as the project's living design knowledge base: store reference links and local attachments, observations, visual direction, gameplay decisions, UI guidelines, asset specifications, skill reviews, playtest findings and daily developer notes. Link related notes with Obsidian links; reuse existing organization.
+- [ ] Keep GitHub as the shared source code and approved engineering-handoff record. Link/summarize relevant Obsidian decisions in GitHub docs; do not commit private vault contents, credentials, or large reference videos to the public repo without approval.
+- [ ] For each new reference, note source, intended feature, key visual/interaction details, and how LARPVILLE should implement its own original version. Consult these notes before generating assets or UI.
+- [ ] After each development session update both the relevant Obsidian notes and GitHub task status, separating confirmed decisions, proposals, and Studio-verified results.
+
+Suggested Obsidian sections if absent: Game Design, References (Vehicles / Environment / UI / Audio / Cinematics), Art Direction, Technical Architecture, AI Skills & Tools, Playtests, and Development Log. Adapt to the existing vault rather than moving files automatically.
