@@ -1,4 +1,4 @@
-# Free 3D asset pipeline — reviewed December 18, 2026
+# Free 3D asset pipeline — development review
 
 User reference: https://www.youtube.com/watch?v=KOgyag1xmnc (description supplied by user; video playback/transcript could not be accessed, so no claims about viewing the video). Repository docs and selected source files were reviewed remotely; no code has been installed, executed or security-certified.
 
