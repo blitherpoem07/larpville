@@ -3,7 +3,15 @@
 -- Data only. Discovering a car (photographing it) pays LARP XP and Clout as an achievement,
 -- never Cash. Followers is the photo's subject value for its InstaLARP post.
 export type Rarity = { Name: string, Order: number, XP: number, Clout: number, Followers: number, Color: Color3 }
-export type Car = { Id: string, Name: string, Maker: string, Rarity: string, SpawnWeight: number, Body: Color3 }
+export type Car = {
+	Id: string,
+	Name: string,
+	Class: string,
+	Maker: string,
+	Rarity: string,
+	SpawnWeight: number,
+	Body: Color3,
+}
 
 local RARITY: { [string]: Rarity } = {
 	Common = { Name = "Common", Order = 1, XP = 15, Clout = 3, Followers = 20, Color = Color3.fromRGB(170, 172, 178) },
@@ -31,6 +39,7 @@ local RARITY: { [string]: Rarity } = {
 local LIST: { Car } = {
 	{
 		Id = "sunline_cab",
+		Class = "City Taxi",
 		Name = "Sunline Cab",
 		Maker = "Sunline",
 		Rarity = "Common",
@@ -39,6 +48,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "pacific_hatch",
+		Class = "City Hatch",
 		Name = "Pacific Hatch",
 		Maker = "Coastline",
 		Rarity = "Common",
@@ -47,6 +57,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "marlowe_es",
+		Class = "Executive Sedan",
 		Name = "Marlowe ES",
 		Maker = "Marlowe",
 		Rarity = "Uncommon",
@@ -55,6 +66,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "halden_cruiser",
+		Class = "Luxury SUV",
 		Name = "Halden Cruiser",
 		Maker = "Halden",
 		Rarity = "Uncommon",
@@ -63,6 +75,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "orsini_strada",
+		Class = "Grand Tourer",
 		Name = "Orsini Strada GT",
 		Maker = "Orsini",
 		Rarity = "Rare",
@@ -71,6 +84,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "kessler_vento",
+		Class = "Sports Coupe",
 		Name = "Kessler Vento",
 		Maker = "Kessler",
 		Rarity = "Rare",
@@ -79,6 +93,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "velmont_aria",
+		Class = "Supercar",
 		Name = "Velmont Aria Coupe",
 		Maker = "Velmont",
 		Rarity = "Epic",
@@ -87,6 +102,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "velmont_sovereign_600",
+		Class = "Luxury SUV",
 		Name = "Velmont Sovereign 600",
 		Maker = "Velmont",
 		Rarity = "Legendary",
