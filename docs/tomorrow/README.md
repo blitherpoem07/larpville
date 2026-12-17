@@ -46,3 +46,10 @@ No implementation or local AI installation is implied by this agenda. Hardware a
 - [ ] After each development session update both the relevant Obsidian notes and GitHub task status, separating confirmed decisions, proposals, and Studio-verified results.
 
 Suggested Obsidian sections if absent: Game Design, References (Vehicles / Environment / UI / Audio / Cinematics), Art Direction, Technical Architecture, AI Skills & Tools, Playtests, and Development Log. Adapt to the existing vault rather than moving files automatically.
+
+## Figma connection — confirmed by user
+- [ ] User reports Figma is now connected. Claude should check available Figma tools and permissions before UI work; do not reinstall or reconnect unnecessarily.
+- [ ] Use Figma alongside the existing Obsidian references to design original LARPVILLE phone, InstaLARP profile, Car Index, HUD, dealership and job menus. Begin with phone/profile and Car Index; create desktop/mobile variants and reusable components.
+- [ ] Confirm actual read/write and export capabilities; conserve any plan quotas and avoid paid upgrades without permission. If direct Figma write tools are unavailable, use manual design or approved native Roblox UI tooling.
+- [ ] Evaluate Figrbx and SyphoDev Roblox UI skill as translation/export options (see [skill review candidates](FORGEGUI_ALTERNATIVES.md)). Review plugins before installation. Ensure output is editable/native GUI, not only static images, and wire controls to existing game systems.
+- [ ] Save approved Figma file links, design decisions and before/after screenshots in the existing Obsidian vault; document implementation in GitHub. Do not publish private design references or overwrite existing work.
