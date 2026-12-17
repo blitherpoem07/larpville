@@ -2,8 +2,8 @@
 
 **Start with [MASTER_SESSION_CHECKLIST.md](MASTER_SESSION_CHECKLIST.md) for the latest priorities, reference-first plan, new player research and asset pipeline.** Start here when development resumes. This folder is the staging area for tomorrow's tasks and new references. The [full design handoff](../CLAUDE_HANDOFF.md) is the source of truth for product direction.
 
-## Current session decision — no experimental installs
-The developer explicitly wants to postpone Sculta and newly suggested/test-candidate skills/plugins. Do not install, configure, benchmark or test these during this session. Defer YaeSkills, new MCPs, new local AI setups and other unapproved experimental tools as well unless the developer explicitly changes this decision. Existing verified tools and already-installed relevant skills may be reused. Keep candidate reviews as reference for a later session. Focus on Obsidian references, actual Studio audit, playable InstaLARP, Car Index, and visual improvements using current Blender/Figma/Studio/Rojo/GitHub setup. This decision supersedes earlier candidate-testing checklists and time estimates.
+## Latest session decision — reviewed tools permitted, Sculta deferred
+The developer now wants to try the previously discussed tools except Sculta. Keep Sculta out of this session; do not install, invoke, configure or benchmark it. Prioritize reference organization and the playable core. Then, where useful, evaluate YaeSkills Auto-Baker, the Roblox UI and feature-specific skills, official setup recommendations, Ponytail, Unslop, Elephant Goldfish Model, Agent Reach, ComfyUI, Material Maker, Figrbx and compatible local AI integrations. Reuse existing installed tools first; review exact revisions, dependencies, licenses and permissions per tool, test individually in isolation, and ask before privileged changes, paid services, credentials or production publication. Agent Reach remains public-source-only, optional and low priority. No blind bulk installation; preserve Studio place and existing code. This supersedes the prior across-the-board postponement; individual test results and local installation status are still unverified.
 
 ## Priority 1 — Playable core
 - [ ] Pull latest GitHub changes, inspect current Studio place and code; back up the place.
@@ -17,7 +17,7 @@ The developer explicitly wants to postpone Sculta and newly suggested/test-candi
 - [ ] Improve phone transitions, audio, camera feedback and the optional action-based tutorial.
 - [ ] ForgeGUI free credits are exhausted per user; prioritize Figma, reviewed skills and native UI. Existing approved image import may still work; verify. No paid generations.
 
-## Deferred backlog — local AI development experiment
+## Optional local AI development experiment
 - [ ] User reports RTX 4070, Ryzen 9 and 32 GB RAM; verify desktop VRAM and free disk space.
 - [ ] Choose an appropriate local model and runtime (e.g. Ollama), based on measured hardware.
 - [ ] Evaluate a compatible coding agent (Claude Code CLI or OpenCode) with local-model support and MCP tools.
