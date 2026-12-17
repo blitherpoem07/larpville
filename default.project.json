@@ -1,0 +1,44 @@
+{
+  "name": "MaybachsBouncing",
+  "emitLegacyScripts": true,
+  "servePlaceIds": [
+    134364109757759
+  ],
+  "globIgnorePaths": [
+    "**/*.spec.luau",
+    "**/.DS_Store"
+  ],
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$ignoreUnknownInstances": true,
+      "Shared": {
+        "$path": "src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "$ignoreUnknownInstances": true,
+      "Server": {
+        "$path": "src/server"
+      }
+    },
+    "StarterPlayer": {
+      "$ignoreUnknownInstances": true,
+      "StarterPlayerScripts": {
+        "$ignoreUnknownInstances": true,
+        "Client": {
+          "$path": "src/client"
+        }
+      }
+    },
+    "Workspace": {
+      "$ignoreUnknownInstances": true
+    },
+    "ServerStorage": {
+      "$ignoreUnknownInstances": true,
+      "UnitTest": {
+        "$path": "tests"
+      }
+    }
+  }
+}
