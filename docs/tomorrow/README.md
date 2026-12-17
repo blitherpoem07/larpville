@@ -53,3 +53,7 @@ Suggested Obsidian sections if absent: Game Design, References (Vehicles / Envir
 - [ ] Confirm actual read/write and export capabilities; conserve any plan quotas and avoid paid upgrades without permission. If direct Figma write tools are unavailable, use manual design or approved native Roblox UI tooling.
 - [ ] Evaluate Figrbx and SyphoDev Roblox UI skill as translation/export options (see [skill review candidates](FORGEGUI_ALTERNATIVES.md)). Review plugins before installation. Ensure output is editable/native GUI, not only static images, and wire controls to existing game systems.
 - [ ] Save approved Figma file links, design decisions and before/after screenshots in the existing Obsidian vault; document implementation in GitHub. Do not publish private design references or overwrite existing work.
+
+## Complete tool and skill inventory
+- [ ] Read [Development Toolkit](DEVELOPMENT_TOOLKIT.md) before selecting external tools. Prioritize the official Studio skills and existing workflow, then evaluate reviewed feature-specific skills. Record approvals, versions, costs, license checks and pilot results in existing Obsidian vault. Do not run bulk installers.
+- [ ] Read [Prompting Playbook](PROMPTING_PLAYBOOK.md), [Animations and VFX](ANIMATIONS_VFX.md), [Atmosphere Reference](ATMOSPHERE_REFERENCE.md) and [Local AI Integrations](LOCAL_AI_INTEGRATIONS.md) before relevant implementation work.
