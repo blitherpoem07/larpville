@@ -6,10 +6,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Economy = require(ReplicatedStorage.Shared.Config.Economy)
 
 local Schema = {}
-Schema.VERSION = 1
+Schema.VERSION = 2
 
 local TEMPLATE = {
-	Schema = 1,
+	Schema = 2,
 	-- Four independent progression stats.
 	Cash = Economy.StartingCash,
 	Clout = 0,
@@ -31,6 +31,8 @@ local TEMPLATE = {
 	OpportunityCooldowns = {},
 	-- Camera roll (capped by Domain.Opportunity.MAX_PHOTOS): { Id, At, Followers }.
 	Photos = {},
+	-- Unix time of the last InstaLARP post (post cooldown).
+	LastPostAt = 0,
 	Stats = { JobsCompleted = 0, PostsPublished = 0, CashEarned = 0, PlaytimeSeconds = 0 },
 }
 
@@ -50,7 +52,10 @@ function Schema.newProfile(): { [string]: any }
 end
 
 -- Ordered steps: MIGRATIONS[n] upgrades data at version n to n + 1.
-local MIGRATIONS: { (data: { [string]: any }) -> () } = {}
+local MIGRATIONS: { (data: { [string]: any }) -> () } = {
+	-- 1 -> 2: InstaLARP posting. Existing photos stay unposted; LastPostAt comes from defaults.
+	function(_data) end,
+}
 
 local function fillDefaults(data: { [string]: any }, template: { [string]: any })
 	for key, default in template do

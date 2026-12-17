@@ -13,6 +13,8 @@ local LIST: { [string]: { Class: string, Direction: string } } = {
 	Notify = { Class = "RemoteEvent", Direction = "ServerToClient" },
 	-- client -> server: phone camera shutter. No arguments; the server decides what was in the shot.
 	TakePhoto = { Class = "RemoteEvent", Direction = "ClientToServer" },
+	-- client -> server: post the newest unposted photo to InstaLARP. No arguments.
+	PostPhoto = { Class = "RemoteEvent", Direction = "ClientToServer" },
 }
 
 local Remotes = {}

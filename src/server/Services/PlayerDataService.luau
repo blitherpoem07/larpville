@@ -11,6 +11,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Economy = require(ReplicatedStorage.Shared.Config.Economy)
+local InstaLarp = require(script.Parent.Parent.Domain.InstaLarp)
 local PlayerStats = require(ReplicatedStorage.Shared.PlayerStats)
 local Progression = require(ReplicatedStorage.Shared.Progression)
 local ProfileStore = require(script.Parent.Parent.Data.ProfileStore)
@@ -51,6 +52,10 @@ local function publish(player: Player, data: { [string]: any })
 	player:SetAttribute(PlayerStats.Rank, info.Rank)
 	player:SetAttribute(PlayerStats.RankTitle, info.Title)
 	player:SetAttribute(PlayerStats.PhotoCount, if type(data.Photos) == "table" then #data.Photos else 0)
+	player:SetAttribute(PlayerStats.UnpostedPhotos, InstaLarp.unpostedCount(data))
+	player:SetAttribute(PlayerStats.Posts, data.Stats.PostsPublished)
+	player:SetAttribute(PlayerStats.IncomePerMinute, InstaLarp.incomePerMinute(data.Followers))
+	player:SetAttribute(PlayerStats.Verified, InstaLarp.isVerified(data.Followers))
 end
 
 local function saveWithRetry(profile: Profile, release: boolean, attempts: number): string

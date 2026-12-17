@@ -13,6 +13,11 @@ return table.freeze({
 	CurrentLocation = "CurrentLocation",
 	-- Photos in the camera roll (count only). Server-set.
 	PhotoCount = "PhotoCount",
+	-- InstaLARP, all server-set: photos waiting to be posted, posts made, Cash per minute, badge.
+	UnpostedPhotos = "UnpostedPhotos",
+	Posts = "Posts",
+	IncomePerMinute = "IncomePerMinute",
+	Verified = "Verified",
 	-- Current job shift, all server-set ("" / 0 when off shift).
 	JobId = "JobId",
 	JobStep = "JobStep", -- "pickup" | "park" | "wait"

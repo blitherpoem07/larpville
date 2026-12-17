@@ -22,6 +22,7 @@ local rankNumber: TextLabel
 local xpFill: Frame
 local xpText: TextLabel
 local cashLabel: TextLabel
+local incomeLabel: TextLabel
 local banner: Frame
 local toastHolder: Frame
 
@@ -171,6 +172,20 @@ local function build()
 	})
 	cashLabel.Parent = card
 
+	-- Fictional InstaLARP income, paid by the server every minute.
+	incomeLabel = text({
+		Name = "Income",
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, 0, 0, 62),
+		Size = UDim2.fromOffset(110, 14),
+		TextXAlignment = Enum.TextXAlignment.Right,
+		FontFace = Theme.Font.Label,
+		TextSize = 11,
+		TextColor3 = Theme.Color.Gold,
+		Text = "",
+	})
+	incomeLabel.Parent = card
+
 	-- Unsaved-session banner (Studio without API access).
 	banner = make("Frame", {
 		Name = "UnsavedBanner",
@@ -229,6 +244,8 @@ local function refresh()
 		TweenService:Create(cashLabel, Theme.Motion.Slow, { TextColor3 = Theme.Color.Silver }):Play()
 	end
 	lastCash = cash
+	local income = player:GetAttribute(PlayerStats.IncomePerMinute) or 0
+	incomeLabel.Text = if income > 0 then `+{Format.cash(income)} / MIN` else ""
 
 	banner.Visible = player:GetAttribute(PlayerStats.DataStatus) == "unsaved"
 end
@@ -299,6 +316,22 @@ local function onNotify(payload: any)
 		HUDController.onJob(payload)
 	elseif payload.Kind == "Photo" then
 		HUDController.onPhoto(payload)
+	elseif payload.Kind == "Post" then
+		if payload.Result == "posted" and type(payload.Views) == "number" then
+			showToast(
+				`INSTALARP · +{Format.compact(payload.NewFollowers or 0)} FOLLOWERS`,
+				tostring(payload.Name),
+				`{Format.compact(payload.Views)} views · {Format.compact(payload.Likes or 0)} likes`
+			)
+		else
+			showToast(
+				"INSTALARP",
+				if payload.Result == "cooldown" then "Let the last post breathe" else "Nothing new to post",
+				if payload.Result == "no_photo" then "Take a photo first" else nil
+			)
+		end
+	elseif payload.Kind == "Verified" then
+		showToast("ACHIEVEMENT", "Verified on InstaLARP", "The gold check is yours")
 	end
 end
 
@@ -369,7 +402,7 @@ function HUDController.init()
 end
 
 function HUDController.start()
-	for _, name in { PlayerStats.Cash, PlayerStats.LarpXP, PlayerStats.DataStatus } do
+	for _, name in { PlayerStats.Cash, PlayerStats.LarpXP, PlayerStats.DataStatus, PlayerStats.IncomePerMinute } do
 		player:GetAttributeChangedSignal(name):Connect(refresh)
 	end
 	refresh()

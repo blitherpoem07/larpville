@@ -38,6 +38,9 @@ local header: TextLabel
 local backButton: TextButton
 local clock: TextLabel
 local walletRows: { [string]: TextLabel } = {}
+local instaRows: { [string]: TextLabel } = {}
+local instaBadge: TextLabel
+local postButton: TextButton
 local jobsBody: TextLabel
 local viewfinder: Frame
 local shotHint: TextLabel
@@ -237,6 +240,75 @@ local function buildPhone()
 	appTile("Jobs", "JOB", 3, function()
 		showPage("jobs")
 	end).Parent = home
+	appTile("InstaLARP", "IL", 4, function()
+		showPage("instalarp")
+		PhoneController.refreshInsta()
+	end).Parent =
+		home
+
+	-- InstaLARP: avatar profile, simulated reach, post button. No Following counter by design.
+	local insta = page("instalarp")
+	make("UIPadding", { PaddingLeft = UDim.new(0, 16), PaddingRight = UDim.new(0, 16) }).Parent = insta
+	make("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }).Parent = insta
+	local profile = make("Frame", { LayoutOrder = 0, Size = UDim2.new(1, 0, 0, 64), BackgroundTransparency = 1 })
+	local avatar = make("ImageLabel", {
+		Size = UDim2.fromOffset(56, 56),
+		Position = UDim2.fromOffset(0, 4),
+		BackgroundColor3 = Theme.Color.Graphite,
+		Image = "",
+	}, { corner(Theme.Radius.Pill), stroke(Theme.Color.Gold, 0.3) })
+	avatar.Parent = profile
+	task.spawn(function()
+		local ok, url = pcall(function()
+			return Players:GetUserThumbnailAsync(
+				player.UserId,
+				Enum.ThumbnailType.HeadShot,
+				Enum.ThumbnailSize.Size150x150
+			)
+		end)
+		if ok then
+			avatar.Image = url
+		end
+	end)
+	text({
+		Position = UDim2.fromOffset(66, 10),
+		Size = UDim2.new(1, -96, 0, 22),
+		FontFace = Theme.Font.Heavy,
+		TextSize = 15,
+		TextColor3 = Theme.Color.White,
+		Text = "@" .. player.Name,
+	}).Parent =
+		profile
+	instaBadge = text({
+		Position = UDim2.fromOffset(66, 34),
+		Size = UDim2.new(1, -66, 0, 16),
+		FontFace = Theme.Font.Label,
+		TextSize = 11,
+		TextColor3 = Theme.Color.SilverDim,
+		Text = "",
+	})
+	instaBadge.Parent = profile
+	profile.Parent = insta
+	walletRow(insta, 1, "InstaFollowers", "FOLLOWERS")
+	walletRow(insta, 2, "InstaPosts", "POSTS")
+	walletRow(insta, 3, "InstaIncome", "INCOME / MIN")
+	for _, key in { "Followers", "Posts", "Income" } do
+		instaRows[key] = walletRows["Insta" .. key]
+	end
+	postButton = make("TextButton", {
+		LayoutOrder = 4,
+		Size = UDim2.new(1, 0, 0, 44),
+		BackgroundColor3 = Theme.Color.Gold,
+		FontFace = Theme.Font.Heavy,
+		TextSize = 13,
+		TextColor3 = Theme.Color.Black,
+		Text = "POST LATEST PHOTO",
+		AutoButtonColor = true,
+	}, { corner(UDim.new(0, 10)) })
+	postButton.Activated:Connect(function()
+		(Remotes.get("PostPhoto") :: RemoteEvent):FireServer()
+	end)
+	postButton.Parent = insta
 
 	-- Wallet
 	local wallet = page("wallet")
@@ -411,6 +483,28 @@ local function refreshWallet()
 		then `{Format.compact(info.XP)} / {Format.compact(info.NextAt)}`
 		else Format.compact(info.XP)
 	walletRows.Photos.Text = `{attr(PlayerStats.PhotoCount)} photos`
+end
+
+function PhoneController.refreshInsta()
+	if not postButton then
+		return
+	end
+	instaRows.Followers.Text = Format.compact(attr(PlayerStats.Followers))
+	instaRows.Posts.Text = Format.compact(attr(PlayerStats.Posts))
+	instaRows.Income.Text = Format.cash(attr(PlayerStats.IncomePerMinute))
+	local waiting = attr(PlayerStats.UnpostedPhotos)
+	postButton.Text = if waiting > 0 then `POST LATEST PHOTO · {waiting} READY` else "TAKE A PHOTO TO POST"
+	postButton.BackgroundColor3 = if waiting > 0 then Theme.Color.Gold else Theme.Color.Graphite
+	postButton.TextColor3 = if waiting > 0 then Theme.Color.Black else Theme.Color.SilverDim
+	if player:GetAttribute(PlayerStats.Verified) == true then
+		instaBadge.Text = "✓ VERIFIED CREATOR"
+		instaBadge.TextColor3 = Theme.Color.Gold
+	else
+		local Insta = require(ReplicatedStorage.Shared.Config.InstaLarp)
+		instaBadge.Text =
+			`{Format.compact(math.max(0, Insta.VerifiedFollowers - attr(PlayerStats.Followers)))} followers to verification`
+		instaBadge.TextColor3 = Theme.Color.SilverDim
+	end
 end
 
 local function refreshJobs()
@@ -602,6 +696,21 @@ function PhoneController.start()
 		player:GetAttributeChangedSignal(name):Connect(function()
 			if phoneOpen and currentPage == "wallet" then
 				refreshWallet()
+			end
+		end)
+	end
+	for _, name in
+		{
+			PlayerStats.Followers,
+			PlayerStats.Posts,
+			PlayerStats.IncomePerMinute,
+			PlayerStats.UnpostedPhotos,
+			PlayerStats.Verified,
+		}
+	do
+		player:GetAttributeChangedSignal(name):Connect(function()
+			if phoneOpen and currentPage == "instalarp" then
+				PhoneController.refreshInsta()
 			end
 		end)
 	end

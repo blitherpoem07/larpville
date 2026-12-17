@@ -22,6 +22,7 @@ local ORDER = {
 	"LocationService",
 	"JobService",
 	"PhotoService",
+	"InstaLarpService",
 	"DevService", -- Studio-only hooks; inert on live servers
 }
 

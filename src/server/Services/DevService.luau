@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
 
 local EconomyService = require(script.Parent.EconomyService)
+local InstaLarpService = require(script.Parent.InstaLarpService)
 local JobService = require(script.Parent.JobService)
 local PhotoService = require(script.Parent.PhotoService)
 local PlayerDataService = require(script.Parent.PlayerDataService)
@@ -46,6 +47,22 @@ local COMMANDS: { [string]: (player: Player, ...any) -> ...any } = {
 	end,
 	photo = function(player)
 		PhotoService._devShutter(player)
+	end,
+	-- Adds a camera-roll photo of a known subject, so the post path can be tested anywhere.
+	addPhoto = function(player, followers)
+		return PlayerDataService.update(player, function(data)
+			table.insert(data.Photos, { Id = "dev_photo", At = os.time(), Followers = tonumber(followers) or 100 })
+			data.LastPostAt = 0
+			return #data.Photos
+		end)
+	end,
+	post = function(player)
+		InstaLarpService._devPost(player)
+		return player:GetAttribute("Followers"), player:GetAttribute("Posts")
+	end,
+	payIncome = function(player)
+		InstaLarpService._devPayIncome()
+		return player:GetAttribute("Cash")
 	end,
 }
 

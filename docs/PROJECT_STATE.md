@@ -45,6 +45,13 @@ Updated: 2026-12-16 (Phase 3). Read this first in a new session, then `docs/CHEC
 - Feed, profile, posting photos from `data.Photos` for followers, stories, trending, sponsorships, notifications.
 - Captions are preset or filtered through TextService before anyone else sees them.
 
+## Vehicle: Velmont Sovereign 600 (2026-12-17)
+
+- v8 replaces the wheels with an original 14-blade turbine forged wheel: a 72-segment tyre with grooves, a deep barrel, a polished lip, bolts and a curved caliper.
+- Source: `assets/vehicles/velmont_sovereign_600/blender/velmont_sovereign_600_v8.blend`. Backup: `backups/2026-12-17_v7/`.
+- Log: vault notes `Sovereign 600 - Dev Log` and `Session Log - 2026-12-17`.
+- Next: Stage E (mirrors, handles, trim), Stage F (HDRI, paint, glass), then an optimised Roblox copy tested in a dev place.
+
 ## Notes
 
 - Keep playtests short: the user's PC lags with Studio playtests running (Studio ~2.6 GB RAM).
@@ -56,3 +63,25 @@ Updated: 2026-12-16 (Phase 3). Read this first in a new session, then `docs/CHEC
 - `ServerStorage.UNUSED_Claude_Phase1_Draft`, empty `ReplicatedStorage.Remotes`, `StarterPlayerScripts.Controllers`: not ours, untouched.
 - Trademark review of the name "Maybach" before publishing.
 - Performance check on a low-end device.
+
+## Rodeo block progress (2026-12-17)
+
+- Horologe (storefront 2): model 112999449351659, at `Workspace.MB_Assets.Horologe_WatchHouse`. Old box archived in `ServerStorage.MB_Archive`.
+- Palm overhaul in progress: `assets/environment/rodeo/scripts/palm_kit.py`. v1 hero rendered; v2 fix list in vault note "Palm Overhaul - Dev Log".
+- The user must save the place (File > Save to Roblox).
+
+## InstaLARP loop (2026-12-17 sprint)
+- **Loop:** take a photo (existing PhotoService) → open the phone InstaLARP app → POST LATEST PHOTO.
+  - The server simulates views, likes and new followers from the subject's value and the player's audience.
+  - Fictional Cash per minute is paid from the follower count.
+  - The verified badge unlocks at 10k followers.
+- **Code:**
+  - Pure rules: `src/server/Domain/InstaLarp.luau`.
+  - Tuning: `src/shared/Config/InstaLarp.luau`.
+  - Remote and the 60-second income tick: `src/server/Services/InstaLarpService.luau`. The client sends no arguments to `PostPhoto`.
+  - Schema v2 adds `LastPostAt`; photos gain `Posted`, `Views` and `Likes`.
+  - New player attributes: `UnpostedPhotos`, `Posts`, `IncomePerMinute`, `Verified`.
+  - UI: HUD `+$X / MIN` line; phone app tile 4 "InstaLARP" (avatar headshot, followers, posts, income/min, post button; no Following counter); toasts for posts and verification.
+- **Tests:** `tests/Cases/InstaLarp_Test.luau`. The whole suite passed in Play (97 of 97).
+- **Play check:** a real button click posted "Showroom supercar" for 396 views, 55 likes and +13 followers. Income rose to $31/min and Cash was paid by the tick. No errors in the output.
+- **Not done:** the Car Index, vehicle rarity and spawns, achievements beyond verification, the cinematic join, phone sounds and a screen-size pass.
