@@ -20,6 +20,8 @@ local ORDER = {
 	"ProgressionService",
 	"SpawnService",
 	"LocationService",
+	"JobService",
+	"PhotoService",
 	"DevService", -- Studio-only hooks; inert on live servers
 }
 

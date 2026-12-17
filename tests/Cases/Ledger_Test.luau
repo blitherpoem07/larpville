@@ -111,4 +111,15 @@ return function(t)
 		expect.equal(paid, Ranks.List[2].Reward.Cash)
 		expect.equal(data.RankRewardsClaimed, 2)
 	end)
+
+	-- Clout only moves through the ledger.
+	t.test("addClout adds whole numbers and rejects bad amounts", function()
+		local data = { Clout = 5 }
+		expect.truthy((Ledger.addClout(data, 3)))
+		expect.equal(data.Clout, 8)
+		for _, bad in { 0, -1, 1.5, 0 / 0, math.huge } do
+			expect.falsy((Ledger.addClout(data, bad)))
+		end
+		expect.equal(data.Clout, 8)
+	end)
 end

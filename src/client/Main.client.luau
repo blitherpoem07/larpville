@@ -6,6 +6,8 @@ local Controllers = script.Parent.Controllers
 local ORDER = {
 	"HUDController",
 	"LocationController",
+	"JobController",
+	"PhoneController",
 }
 
 local loaded = {}

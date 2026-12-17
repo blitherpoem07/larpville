@@ -26,6 +26,11 @@ local TEMPLATE = {
 	DiscoveredLocations = {},
 	-- { [opportunityId] = { Count = n, LastAt = unixTime } }
 	CompletedOpportunities = {},
+	-- Unix time each job / opportunity is available again.
+	JobCooldowns = {},
+	OpportunityCooldowns = {},
+	-- Camera roll (capped by Domain.Opportunity.MAX_PHOTOS): { Id, At, Followers }.
+	Photos = {},
 	Stats = { JobsCompleted = 0, PostsPublished = 0, CashEarned = 0, PlaytimeSeconds = 0 },
 }
 

@@ -50,6 +50,7 @@ local function publish(player: Player, data: { [string]: any })
 	player:SetAttribute(PlayerStats.ClaimedNetWorth, data.ClaimedNetWorth)
 	player:SetAttribute(PlayerStats.Rank, info.Rank)
 	player:SetAttribute(PlayerStats.RankTitle, info.Title)
+	player:SetAttribute(PlayerStats.PhotoCount, if type(data.Photos) == "table" then #data.Photos else 0)
 end
 
 local function saveWithRetry(profile: Profile, release: boolean, attempts: number): string

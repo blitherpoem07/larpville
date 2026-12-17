@@ -903,6 +903,22 @@ local function buildNorthWest(root: Instance, zones: Instance)
 	)
 	part(valet, "KeyBox", Vector3.new(1.4, 2, 0.6), CFrame.new(-23.5, 3, -61.7), C.Gold, Enum.Material.Metal)
 	zone(zones, "bh_valet", Vector3.new(14, 14, 16), CFrame.new(-22, 7, -60))
+	-- Job anchors read by JobService (code adds the prompts; the map only marks places).
+	local jobAnchor = Instance.new("Attachment")
+	jobAnchor.Name = "JobAnchor"
+	jobAnchor.Position = Vector3.new(0, 1.2, 0)
+	jobAnchor:SetAttribute("JobId", "valet")
+	jobAnchor.Parent = valet:FindFirstChild("Podium")
+	CollectionService:AddTag(jobAnchor, "MB_JobStart")
+	for i, z in { -46, -86, -102 } do
+		local slot = part(m, "ValetPickup" .. i, Vector3.new(6, 1, 14), CFrame.new(-12, 0.7, z), C.White, nil, {
+			Transparency = 1,
+			CanCollide = false,
+			CanQuery = false,
+			CanTouch = false,
+		})
+		CollectionService:AddTag(slot, "MB_ValetPickup")
+	end
 	-- Arrival lane car (the Maybach-inspired two-tone sedan, waiting for its "owner")
 	car(m, "ValetSedan", CFrame.new(-12, 0.2, -66), C.Silver, "Sedan", C.Black)
 	-- Valet lot behind Kazu
@@ -916,6 +932,28 @@ local function buildNorthWest(root: Instance, zones: Instance)
 			({ C.Black, C.White, C.Silver, Color3.fromRGB(80, 20, 30), C.Black })[i + 1],
 			({ "Sedan", "SUV", "Supercar", "Sedan", "SUV" })[i + 1]
 		)
+	end
+	-- Empty row: bays the valet job parks client cars in.
+	for i = 0, 5 do
+		part(m, "Bay", Vector3.new(0.4, 0.05, 14), CFrame.new(-176 + i * 16, 0.32, -56), C.Marking)
+		if i < 5 then
+			local bay = part(
+				m,
+				"ValetBay" .. (i + 1),
+				Vector3.new(6, 1, 14),
+				CFrame.new(-168 + i * 16, 0.8, -56),
+				C.White,
+				nil,
+				{
+					Transparency = 1,
+					CanCollide = false,
+					CanQuery = false,
+					CanTouch = false,
+				}
+			)
+			bay:SetAttribute("BayNumber", i + 1)
+			CollectionService:AddTag(bay, "MB_ValetBay")
+		end
 	end
 	-- Velvet nightclub: black box, violet neon, rope line
 	local club = storefront(
@@ -1331,6 +1369,25 @@ local function setLighting()
 	bloom.Parent = Lighting
 end
 
+-- Car models JobService clones for valet clients. Built at the origin, nose toward -Z.
+local function buildTemplates()
+	local old = ServerStorage:FindFirstChild("MB_Templates")
+	if old then
+		old:Destroy()
+	end
+	local templates = folder(ServerStorage, "MB_Templates")
+	local cars = folder(templates, "ValetCars")
+	local specs = {
+		{ "ClientSedan", C.Silver, "Sedan", C.Black },
+		{ "ClientSedanBlack", C.Black, "Sedan", C.Silver },
+		{ "ClientSupercar", C.White, "Supercar", nil },
+		{ "ClientSUV", Color3.fromRGB(30, 34, 40), "SUV", nil },
+	}
+	for _, spec in specs do
+		car(cars, spec[1], CFrame.new(), spec[2], spec[3], spec[4])
+	end
+end
+
 local function archiveDefaults()
 	local archive = ServerStorage:FindFirstChild("MB_Archive") or folder(ServerStorage, "MB_Archive")
 	for _, name in { "Baseplate", "SpawnLocation" } do
@@ -1350,6 +1407,7 @@ return function(options: { rebuild: boolean? }?)
 		existing:Destroy()
 	end
 	archiveDefaults()
+	buildTemplates()
 	local root = Instance.new("Model")
 	root.Name = "BeverlyHills"
 	local zones = folder(root, "Zones")

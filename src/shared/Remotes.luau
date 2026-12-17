@@ -11,6 +11,8 @@ local FOLDER_NAME = "MB_Remotes"
 local LIST: { [string]: { Class: string, Direction: string } } = {
 	-- server -> client: toasts and moments (rank up, rewards). Payload built by the server.
 	Notify = { Class = "RemoteEvent", Direction = "ServerToClient" },
+	-- client -> server: phone camera shutter. No arguments; the server decides what was in the shot.
+	TakePhoto = { Class = "RemoteEvent", Direction = "ClientToServer" },
 }
 
 local Remotes = {}

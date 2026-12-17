@@ -37,6 +37,14 @@ function Ledger.addXP(data: any, amount: number): (boolean, string?, number, num
 	return true, nil, oldRank, Progression.rankForXP(data.LarpXP)
 end
 
+function Ledger.addClout(data: any, amount: number): (boolean, string?)
+	if not Validate.isPositiveInteger(amount) then
+		return false, "invalid"
+	end
+	data.Clout = math.min(Economy.MaxClout, (tonumber(data.Clout) or 0) + amount)
+	return true, nil
+end
+
 -- Pays the one-time cash reward for every rank reached but not yet rewarded.
 -- Idempotent: RankRewardsClaimed records the highest rank already paid.
 function Ledger.claimRankRewards(data: any): number

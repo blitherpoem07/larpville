@@ -8,6 +8,8 @@ local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
 
 local EconomyService = require(script.Parent.EconomyService)
+local JobService = require(script.Parent.JobService)
+local PhotoService = require(script.Parent.PhotoService)
 local PlayerDataService = require(script.Parent.PlayerDataService)
 local ProgressionService = require(script.Parent.ProgressionService)
 
@@ -28,6 +30,22 @@ local COMMANDS: { [string]: (player: Player, ...any) -> ...any } = {
 	end,
 	data = function(player)
 		return PlayerDataService.get(player)
+	end,
+	-- job(player, "valet" | "keys" | "park"): same handler as the prompt.
+	job = function(player, which)
+		JobService._devTrigger(player, which)
+		return player:GetAttribute("JobStep"), player:GetAttribute("JobTasksDone")
+	end,
+	-- Teleports the character next to the current job target (stand, car or bay).
+	gotoJob = function(player)
+		local target = JobService._devTarget(player)
+		if target and player.Character then
+			player.Character:PivotTo(CFrame.new(target + Vector3.new(2, 3, 0)))
+		end
+		return target
+	end,
+	photo = function(player)
+		PhotoService._devShutter(player)
 	end,
 }
 

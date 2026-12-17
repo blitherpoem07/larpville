@@ -11,6 +11,15 @@ return table.freeze({
 	RankTitle = "RankTitle",
 	-- Location id the player is standing in ("" when none). Server-set.
 	CurrentLocation = "CurrentLocation",
+	-- Photos in the camera roll (count only). Server-set.
+	PhotoCount = "PhotoCount",
+	-- Current job shift, all server-set ("" / 0 when off shift).
+	JobId = "JobId",
+	JobStep = "JobStep", -- "pickup" | "park" | "wait"
+	JobTasksDone = "JobTasksDone",
+	JobTasksMax = "JobTasksMax",
+	JobEarned = "JobEarned",
+	JobBay = "JobBay",
 	-- "loading" | "ready" | "unsaved" (Studio without API access: progress is not kept)
 	DataStatus = "DataStatus",
 })

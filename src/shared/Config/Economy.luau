@@ -7,6 +7,7 @@ local Economy = {
 	MaxCash = 1_000_000_000_000,
 	MaxXP = 10_000_000,
 	MaxFollowers = 1_000_000_000_000,
+	MaxClout = 1_000_000_000,
 	MaxClaimedNetWorth = 1_000_000_000_000_000,
 
 	-- Data persistence timings (seconds). Autosave must stay shorter than the lease.

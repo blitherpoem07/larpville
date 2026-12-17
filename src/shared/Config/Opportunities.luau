@@ -1,0 +1,135 @@
+--!strict
+-- LARP photo opportunities. Data only. List order is priority when several apply.
+-- CatchChance: chance the photo gets you caught (no reward; CaughtPenalty applies).
+-- Followers are not paid here: the photo keeps them for its InstaLARP post (Phase 4).
+export type Opportunity = {
+	Id: string,
+	Name: string,
+	Caption: string,
+	LocationId: string?,
+	Job: string?,
+	JobStep: string?,
+	Clout: number,
+	Followers: number,
+	XP: number,
+	CatchChance: number,
+	CaughtPenalty: string?, -- "fired" ends the shift; "escorted" is a warning only
+	CaughtText: string?,
+	CooldownSeconds: number,
+}
+
+local LIST: { Opportunity } = {
+	{
+		Id = "valet_client_car",
+		Name = "Flex the client's car",
+		Caption = "just picked up the new whip. keys stay with me",
+		Job = "valet",
+		JobStep = "park",
+		Clout = 12,
+		Followers = 60,
+		XP = 20,
+		CatchChance = 0.3,
+		CaughtPenalty = "fired",
+		CaughtText = "The manager saw you posing with a client's car.",
+		CooldownSeconds = 90,
+	},
+	{
+		Id = "dealership_supercar",
+		Name = "Showroom supercar",
+		Caption = "deciding which colour to cop",
+		LocationId = "bh_car_dealership",
+		Clout = 8,
+		Followers = 30,
+		XP = 10,
+		CatchChance = 0.2,
+		CaughtPenalty = "escorted",
+		CaughtText = "A salesman asked if you're actually buying today.",
+		CooldownSeconds = 120,
+	},
+	{
+		Id = "velvet_line",
+		Name = "On the list",
+		Caption = "they know me here",
+		LocationId = "bh_nightclub",
+		Clout = 5,
+		Followers = 15,
+		XP = 6,
+		CatchChance = 0.25,
+		CaughtPenalty = "escorted",
+		CaughtText = "The bouncer checked the list. You're not on it.",
+		CooldownSeconds = 120,
+	},
+	{
+		Id = "overlook_mansion",
+		Name = "Home sweet mansion",
+		Caption = "morning view from the crib",
+		LocationId = "bh_mansion_overlook",
+		Clout = 6,
+		Followers = 25,
+		XP = 8,
+		CatchChance = 0,
+		CooldownSeconds = 120,
+	},
+	{
+		Id = "horologe_window",
+		Name = "Window shopping, but make it a flex",
+		Caption = "picking up my order",
+		LocationId = "bh_watch_boutique",
+		Clout = 4,
+		Followers = 12,
+		XP = 5,
+		CatchChance = 0,
+		CooldownSeconds = 120,
+	},
+	{
+		Id = "maison_fit",
+		Name = "Fit check",
+		Caption = "new season, who dis",
+		LocationId = "bh_clothing_store",
+		Clout = 4,
+		Followers = 12,
+		XP = 5,
+		CatchChance = 0,
+		CooldownSeconds = 120,
+	},
+	{
+		Id = "kazu_table",
+		Name = "Dinner reservation",
+		Caption = "omakase again, tired of it honestly",
+		LocationId = "bh_restaurant",
+		Clout = 4,
+		Followers = 12,
+		XP = 5,
+		CatchChance = 0,
+		CooldownSeconds = 120,
+	},
+	{
+		Id = "plaza_fountain",
+		Name = "Fountain selfie",
+		Caption = "beverly hills is home",
+		LocationId = "bh_fountain_plaza",
+		Clout = 3,
+		Followers = 10,
+		XP = 5,
+		CatchChance = 0,
+		CooldownSeconds = 90,
+	},
+	{
+		Id = "rodeo_walk",
+		Name = "Rodeo Drive stroll",
+		Caption = "quick errand on rodeo",
+		LocationId = "bh_rodeo_drive",
+		Clout = 2,
+		Followers = 6,
+		XP = 3,
+		CatchChance = 0,
+		CooldownSeconds = 120,
+	},
+}
+
+local BY_ID: { [string]: Opportunity } = {}
+for _, opp in LIST do
+	BY_ID[opp.Id] = table.freeze(opp)
+end
+
+return table.freeze({ List = table.freeze(LIST), ById = table.freeze(BY_ID) })

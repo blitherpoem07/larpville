@@ -21,6 +21,9 @@ return function(t)
 		expect.equal(type(p.CompletedOpportunities), "table")
 		expect.equal(type(p.Stats), "table")
 		expect.equal(type(p.DiscoveredLocations), "table")
+		expect.equal(type(p.JobCooldowns), "table")
+		expect.equal(type(p.OpportunityCooldowns), "table")
+		expect.equal(type(p.Photos), "table")
 	end)
 
 	-- Each call returns an independent copy.

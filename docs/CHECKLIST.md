@@ -34,9 +34,14 @@ Status: `[x]` done and tested in Studio · `[~]` built, test pending · `[ ]` no
 
 ## Phase 3: jobs, LARP opportunities, phone camera
 
-- [ ] Job framework (shifts, cooldowns, server-validated rewards)
-- [ ] LARP opportunity framework (ids, requirements, cooldowns, anti-repeat)
-- [ ] Phone shell and photo mode
+- [x] Job framework (shifts, cooldowns, server-validated rewards): `Domain/Shift`, `JobService`
+- [x] Valet job: stand prompt, client car at the curb, keys, park in a marked bay, paid per car
+- [x] LARP opportunity framework (ids, requirements, cooldowns, catch risk): `Domain/Opportunity`, 9 opportunities
+- [x] Phone shell (Camera, Wallet, Jobs) on the Input Action System (P / D-pad up / tap)
+- [x] Photo mode: viewfinder hint, shutter (F / R2 / tap), server decides the shot; caught on the job = fired
+- [x] Playtest: shift, too-fast park rejected, paid park, car photo, plaza photo, cooldown; 92/92 tests
+- [ ] More jobs (dealership detailer, boutique stock, club door)
+- [ ] Gamepad and phone emulator pass on the phone UI
 
 ## Phase 4 to 7
 

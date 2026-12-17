@@ -295,6 +295,72 @@ local function onNotify(payload: any)
 		showToast(`RANK UP · RANK {tostring(payload.Rank)}`, payload.Title, detail)
 	elseif payload.Kind == "Discovered" and type(payload.Name) == "string" and type(payload.XP) == "number" then
 		showToast(`DISCOVERED · +{Format.compact(payload.XP)} LARP XP`, payload.Name, "New spot for your feed")
+	elseif payload.Kind == "Job" then
+		HUDController.onJob(payload)
+	elseif payload.Kind == "Photo" then
+		HUDController.onPhoto(payload)
+	end
+end
+
+local REASON_TEXT = {
+	too_far = "Get closer to it first",
+	too_fast = "Walk the car over, don't teleport it",
+	no_task = "No client right now",
+}
+
+function HUDController.onJob(p: any)
+	local name = if type(p.Name) == "string" then string.upper(p.Name) else "JOB"
+	local n = function(v: any): number
+		return if type(v) == "number" then v else 0
+	end
+	if p.Event == "started" then
+		showToast(`{name} · SHIFT STARTED`, "Clocked in", "A client is pulling up at the curb")
+	elseif p.Event == "client" then
+		showToast("NEW CLIENT", "Take the keys", "Their car is waiting at the curb")
+	elseif p.Event == "keys" then
+		showToast("KEYS IN HAND", `Park it in bay {n(p.Bay)}`, "Valet lot behind Kazu. A pic with it is tempting...")
+	elseif p.Event == "parked" then
+		showToast(
+			`+{Format.cash(n(p.Cash))} · +{Format.compact(n(p.XP))} LARP XP`,
+			"Car parked",
+			`{n(p.Done)} of {n(p.Max)} this shift`
+		)
+	elseif p.Event == "rejected" then
+		showToast("NOT YET", REASON_TEXT[p.Reason] or "Try that again", nil)
+	elseif p.Event == "refused" then
+		if p.Reason == "cooldown" then
+			showToast(name, "Not on the rota yet", `Back on shift in {n(p.Wait)}s`)
+		elseif p.Reason == "rank" then
+			showToast(name, "Not hiring you yet", `Reach rank {n(p.Rank)} first`)
+		end
+	elseif p.Event == "ended" then
+		local summary = `{Format.cash(n(p.Earned))} earned · {n(p.Done)} cars`
+		if p.Reason == "fired" then
+			showToast(`{name} · FIRED`, "You're fired", if type(p.Detail) == "string" then p.Detail else summary)
+		elseif p.Reason == "complete" then
+			showToast(`{name} · SHIFT COMPLETE`, "Clocked out", summary)
+		elseif p.Reason == "abandoned" then
+			showToast(`{name} · SHIFT ENDED`, "You walked off the job", summary)
+		elseif p.Reason == "died" then
+			showToast(`{name} · SHIFT ENDED`, "Shift over", summary)
+		else
+			showToast(`{name} · SHIFT ENDED`, "Clocked out", summary)
+		end
+	end
+end
+
+function HUDController.onPhoto(p: any)
+	if p.Result == "saved" and type(p.Name) == "string" then
+		local clout = if type(p.Clout) == "number" then p.Clout else 0
+		local xp = if type(p.XP) == "number" then p.XP else 0
+		local caption = if type(p.Caption) == "string" then `"{p.Caption}"` else ""
+		showToast(`+{clout} CLOUT · +{xp} LARP XP`, p.Name, `{caption} · saved to camera roll`)
+	elseif p.Result == "caught" and type(p.Name) == "string" then
+		showToast("CAUGHT LARPING", p.Name, if type(p.Text) == "string" then p.Text else nil)
+	elseif p.Result == "cooldown" then
+		showToast("CAMERA", "Already got that shot", `Try again in {tostring(p.Wait or "a few")}s`)
+	else
+		showToast("CAMERA", "Nothing to flex here", "Try the plaza, the Overlook or the shops")
 	end
 end
 

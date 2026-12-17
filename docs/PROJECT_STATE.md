@@ -1,6 +1,6 @@
 # PROJECT STATE (handoff)
 
-Updated: 2026-12-16. Read this first in a new session, then `docs/CHECKLIST.md`.
+Updated: 2026-12-16 (Phase 3). Read this first in a new session, then `docs/CHECKLIST.md`.
 
 ## Where things are
 
@@ -30,12 +30,25 @@ Updated: 2026-12-16. Read this first in a new session, then `docs/CHECKLIST.md`.
   - Client: `LocationController` (title banner), HUD toast for `Discovered`.
   - Tests: 69/69.
 
-## Next: Phase 3 (jobs, LARP opportunities, phone camera)
+- Phase 3: valet job, LARP photo opportunities, phone.
+  - `JobService` adds prompts to map anchors (tags `MB_JobStart`, `MB_ValetPickup`, `MB_ValetBay`); client cars come
+    from `ServerStorage.MB_Templates.ValetCars` (built by the map generator).
+  - `PhotoService` handles the `TakePhoto` remote (no args); the server picks the opportunity from location + job step.
+    Photos are records in `data.Photos` (cap 30) holding the followers they can earn when posted (Phase 4).
+  - Client: `PhoneController` (Camera, Wallet, Jobs; Input Action System), `JobController` (tracker card, own-target
+    highlight, hides other players' prompts).
+  - Studio dev commands: `MB_Dev:Invoke("job", userId, "valet"|"keys"|"park")`, `"gotoJob"`, `"photo"`.
+  - Tests: 92/92.
 
-- Job framework: shifts, cooldowns, server-validated rewards. First jobs: valet (stand at Kazu), dealership
-  detailer, boutique stock, club door.
-- LARP opportunity framework: ids, requirements, cooldowns, anti-repeat; pose near a parked sedan, etc.
-- Phone shell and photo mode (no claims of saving real screenshots).
+## Next: Phase 4 (InstaLARP)
+
+- Feed, profile, posting photos from `data.Photos` for followers, stories, trending, sponsorships, notifications.
+- Captions are preset or filtered through TextService before anyone else sees them.
+
+## Notes
+
+- Keep playtests short: the user's PC lags with Studio playtests running (Studio ~2.6 GB RAM).
+- Rojo plugin must be reconnected after Studio restarts (Plugins > Rojo > Connect).
 
 ## Open items
 
