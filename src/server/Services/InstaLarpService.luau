@@ -19,7 +19,13 @@ local InstaLarpService = {}
 local notify: RemoteEvent
 local rng = Random.new()
 
+local Cars = require(ReplicatedStorage.Shared.Config.Cars)
+
 local function nameOf(id: string): string
+	local car = Cars.ById[id:sub(5)]
+	if id:sub(1, 4) == "car_" and car then
+		return car.Name
+	end
 	for _, opp in Opportunities.List do
 		if opp.Id == id then
 			return opp.Name

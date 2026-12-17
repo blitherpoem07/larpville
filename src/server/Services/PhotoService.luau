@@ -6,7 +6,11 @@
 -- cannot capture or store the player's screen.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local CarIndex = require(script.Parent.Parent.Domain.CarIndex)
+local CarIndexService = require(script.Parent.CarIndexService)
+local Cars = require(ReplicatedStorage.Shared.Config.Cars)
 local JobService = require(script.Parent.JobService)
+local Ledger = require(script.Parent.Parent.Domain.Ledger)
 local LocationService = require(script.Parent.LocationService)
 local Opportunities = require(ReplicatedStorage.Shared.Config.Opportunities)
 local Opportunity = require(script.Parent.Parent.Domain.Opportunity)
@@ -40,6 +44,44 @@ local function onShutter(player: Player)
 		end
 		return picked, Opportunity.resolve(data, picked, now, rng:NextNumber()), nil, nil
 	end)
+	local carId = CarIndexService.inView(player)
+	if carId then
+		local car = Cars.ById[carId]
+		local found = PlayerDataService.update(player, function(data)
+			local d = CarIndex.discover(data, carId, now)
+			if d.Clout > 0 then
+				Ledger.addClout(data, d.Clout)
+			end
+			local queued = false -- one unposted photo per car, so re-shooting a parked car is no farm
+			for _, photo in data.Photos do
+				queued = queued or (photo.Id == "car_" .. carId and not photo.Posted)
+			end
+			if not opp and not queued then -- the car is the subject: it goes in the camera roll for posting
+				table.insert(
+					data.Photos,
+					{ Id = "car_" .. carId, At = now, Followers = Cars.Rarity[car.Rarity].Followers }
+				)
+				while #data.Photos > Opportunity.MAX_PHOTOS do
+					table.remove(data.Photos, 1)
+				end
+			end
+			return d
+		end)
+		if found.XP > 0 then
+			ProgressionService.grantXP(player, found.XP, `car:{carId}`)
+		end
+		notify:FireClient(player, {
+			Kind = "Car",
+			New = found.New,
+			Name = car.Name,
+			Rarity = car.Rarity,
+			XP = found.XP,
+			Achievements = found.Achievements,
+		})
+		if not opp then
+			return
+		end
+	end
 	if not opp then
 		notify:FireClient(player, { Kind = "Photo", Result = reason or "nothing", Wait = wait })
 		return

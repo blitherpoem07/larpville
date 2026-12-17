@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
 local Format = require(ReplicatedStorage.Shared.Util.Format)
+local CarsConfig = require(game:GetService("ReplicatedStorage").Shared.Config.Cars)
 local PlayerStats = require(ReplicatedStorage.Shared.PlayerStats)
 local Progression = require(ReplicatedStorage.Shared.Progression)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
@@ -329,6 +330,21 @@ local function onNotify(payload: any)
 				if payload.Result == "cooldown" then "Let the last post breathe" else "Nothing new to post",
 				if payload.Result == "no_photo" then "Take a photo first" else nil
 			)
+		end
+	elseif payload.Kind == "Car" and type(payload.Name) == "string" then
+		if payload.New then
+			showToast(
+				`CAR INDEX · {string.upper(tostring(payload.Rarity))}`,
+				payload.Name,
+				`New discovery · +{Format.compact(payload.XP or 0)} LARP XP`
+			)
+		end
+		for _, id in (if type(payload.Achievements) == "table" then payload.Achievements else {}) do
+			for _, a in CarsConfig.Achievements do
+				if a.Id == id then
+					showToast("ACHIEVEMENT", a.Name, `+{Format.compact(a.XP)} LARP XP · +{a.Clout} Clout`)
+				end
+			end
 		end
 	elseif payload.Kind == "Verified" then
 		showToast("ACHIEVEMENT", "Verified on InstaLARP", "The gold check is yours")

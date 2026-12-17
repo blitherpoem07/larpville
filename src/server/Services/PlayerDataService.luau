@@ -11,6 +11,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Economy = require(ReplicatedStorage.Shared.Config.Economy)
+local CarIndex = require(script.Parent.Parent.Domain.CarIndex)
 local InstaLarp = require(script.Parent.Parent.Domain.InstaLarp)
 local PlayerStats = require(ReplicatedStorage.Shared.PlayerStats)
 local Progression = require(ReplicatedStorage.Shared.Progression)
@@ -56,6 +57,8 @@ local function publish(player: Player, data: { [string]: any })
 	player:SetAttribute(PlayerStats.Posts, data.Stats.PostsPublished)
 	player:SetAttribute(PlayerStats.IncomePerMinute, InstaLarp.incomePerMinute(data.Followers))
 	player:SetAttribute(PlayerStats.Verified, InstaLarp.isVerified(data.Followers))
+	player:SetAttribute(PlayerStats.CarIndex, CarIndex.serialize(data))
+	player:SetAttribute(PlayerStats.CarsFound, CarIndex.count(data))
 end
 
 local function saveWithRetry(profile: Profile, release: boolean, attempts: number): string

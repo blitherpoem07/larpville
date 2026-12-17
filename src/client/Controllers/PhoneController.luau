@@ -18,6 +18,7 @@ local Opportunities = require(ReplicatedStorage.Shared.Config.Opportunities)
 local OpportunityRules = require(ReplicatedStorage.Shared.OpportunityRules)
 local PlayerStats = require(ReplicatedStorage.Shared.PlayerStats)
 local Progression = require(ReplicatedStorage.Shared.Progression)
+local CarsConfig = require(ReplicatedStorage.Shared.Config.Cars)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Theme = require(ReplicatedStorage.Shared.UI.Theme)
 
@@ -41,6 +42,8 @@ local walletRows: { [string]: TextLabel } = {}
 local instaRows: { [string]: TextLabel } = {}
 local instaBadge: TextLabel
 local postButton: TextButton
+local carRows: { [string]: { Name: TextLabel, Tag: TextLabel } } = {}
+local carCount: TextLabel
 local jobsBody: TextLabel
 local viewfinder: Frame
 local shotHint: TextLabel
@@ -310,6 +313,66 @@ local function buildPhone()
 	end)
 	postButton.Parent = insta
 
+	appTile("Car Index", "IDX", 5, function()
+		showPage("car index")
+		PhoneController.refreshCars()
+	end).Parent =
+		home
+	-- Car Index: every car listed; undiscovered ones show only their rarity.
+	local index = page("car index")
+	make("UIPadding", { PaddingLeft = UDim.new(0, 16), PaddingRight = UDim.new(0, 16) }).Parent = index
+	carCount = text({
+		Size = UDim2.new(1, 0, 0, 20),
+		FontFace = Theme.Font.Label,
+		TextSize = 11,
+		TextColor3 = Theme.Color.SilverDim,
+		Text = "",
+	})
+	carCount.Parent = index
+	local list = make("ScrollingFrame", {
+		Position = UDim2.fromOffset(0, 26),
+		Size = UDim2.new(1, 0, 1, -26),
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		ScrollBarThickness = 2,
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		CanvasSize = UDim2.new(),
+	}, { make("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }) })
+	list.Parent = index
+	for i, car in CarsConfig.List do
+		local rarity = CarsConfig.Rarity[car.Rarity]
+		local row = make("Frame", {
+			LayoutOrder = i,
+			Size = UDim2.new(1, -4, 0, 40),
+			BackgroundColor3 = Theme.Color.Charcoal,
+		}, {
+			corner(UDim.new(0, 10)),
+			make(
+				"Frame",
+				{ Size = UDim2.new(0, 3, 1, -16), Position = UDim2.fromOffset(8, 8), BackgroundColor3 = rarity.Color }
+			),
+		})
+		local name = text({
+			Position = UDim2.fromOffset(20, 4),
+			Size = UDim2.new(1, -24, 0, 18),
+			FontFace = Theme.Font.Heavy,
+			TextSize = 13,
+			Text = "",
+		})
+		local tag = text({
+			Position = UDim2.fromOffset(20, 21),
+			Size = UDim2.new(1, -24, 0, 14),
+			FontFace = Theme.Font.Label,
+			TextSize = 10,
+			TextColor3 = rarity.Color,
+			Text = string.upper(car.Rarity),
+		})
+		name.Parent = row
+		tag.Parent = row
+		row.Parent = list
+		carRows[car.Id] = { Name = name, Tag = tag }
+	end
+
 	-- Wallet
 	local wallet = page("wallet")
 	make("UIPadding", { PaddingLeft = UDim.new(0, 16), PaddingRight = UDim.new(0, 16) }).Parent = wallet
@@ -505,6 +568,26 @@ function PhoneController.refreshInsta()
 			`{Format.compact(math.max(0, Insta.VerifiedFollowers - attr(PlayerStats.Followers)))} followers to verification`
 		instaBadge.TextColor3 = Theme.Color.SilverDim
 	end
+end
+
+function PhoneController.refreshCars()
+	if not carCount then
+		return
+	end
+	local found = {}
+	local raw = player:GetAttribute(PlayerStats.CarIndex)
+	for id in string.gmatch(if type(raw) == "string" then raw else "", "[^,]+") do
+		found[id] = true
+	end
+	for _, car in CarsConfig.List do
+		local row = carRows[car.Id]
+		row.Name.Text = if found[car.Id] then car.Name else "? ? ?"
+		row.Name.TextColor3 = if found[car.Id] then Theme.Color.White else Theme.Color.SilverDim
+		row.Tag.Text = if found[car.Id]
+			then `{string.upper(car.Rarity)} · {car.Maker}`
+			else `{string.upper(car.Rarity)} · photograph it to unlock`
+	end
+	carCount.Text = `{attr(PlayerStats.CarsFound)} OF {#CarsConfig.List} DISCOVERED`
 end
 
 local function refreshJobs()
@@ -711,6 +794,13 @@ function PhoneController.start()
 		player:GetAttributeChangedSignal(name):Connect(function()
 			if phoneOpen and currentPage == "instalarp" then
 				PhoneController.refreshInsta()
+			end
+		end)
+	end
+	for _, name in { PlayerStats.CarIndex, PlayerStats.CarsFound } do
+		player:GetAttributeChangedSignal(name):Connect(function()
+			if phoneOpen and currentPage == "car index" then
+				PhoneController.refreshCars()
 			end
 		end)
 	end

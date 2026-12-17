@@ -6,10 +6,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Economy = require(ReplicatedStorage.Shared.Config.Economy)
 
 local Schema = {}
-Schema.VERSION = 2
+Schema.VERSION = 3
 
 local TEMPLATE = {
-	Schema = 2,
+	Schema = 3,
 	-- Four independent progression stats.
 	Cash = Economy.StartingCash,
 	Clout = 0,
@@ -33,6 +33,9 @@ local TEMPLATE = {
 	Photos = {},
 	-- Unix time of the last InstaLARP post (post cooldown).
 	LastPostAt = 0,
+	-- Car Index: { [carId] = unixTime first photographed }; achievements { [id] = unixTime }.
+	CarIndex = {},
+	Achievements = {},
 	Stats = { JobsCompleted = 0, PostsPublished = 0, CashEarned = 0, PlaytimeSeconds = 0 },
 }
 
@@ -54,6 +57,8 @@ end
 -- Ordered steps: MIGRATIONS[n] upgrades data at version n to n + 1.
 local MIGRATIONS: { (data: { [string]: any }) -> () } = {
 	-- 1 -> 2: InstaLARP posting. Existing photos stay unposted; LastPostAt comes from defaults.
+	function(_data) end,
+	-- 2 -> 3: Car Index and achievements (empty sets come from defaults).
 	function(_data) end,
 }
 

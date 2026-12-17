@@ -18,6 +18,9 @@ return table.freeze({
 	Posts = "Posts",
 	IncomePerMinute = "IncomePerMinute",
 	Verified = "Verified",
+	-- Car Index, server-set: comma list of discovered car ids, and their count.
+	CarIndex = "CarIndex",
+	CarsFound = "CarsFound",
 	-- Current job shift, all server-set ("" / 0 when off shift).
 	JobId = "JobId",
 	JobStep = "JobStep", -- "pickup" | "park" | "wait"
