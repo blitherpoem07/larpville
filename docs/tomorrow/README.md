@@ -1,6 +1,6 @@
-# LARPVILLE — Tomorrow's development agenda (December 18, 2026)
+# LARPVILLE — Development agenda
 
-Start here when Claude resumes. This folder is the staging area for tomorrow's tasks and new references. The [full design handoff](../CLAUDE_HANDOFF.md) is the source of truth for product direction.
+**Start with [MASTER_SESSION_CHECKLIST.md](MASTER_SESSION_CHECKLIST.md) for the latest priorities, reference-first plan, new player research and asset pipeline.** Start here when development resumes. This folder is the staging area for tomorrow's tasks and new references. The [full design handoff](../CLAUDE_HANDOFF.md) is the source of truth for product direction.
 
 ## Priority 1 — Playable core
 - [ ] Pull latest GitHub changes, inspect current Studio place and code; back up the place.
@@ -12,10 +12,10 @@ Start here when Claude resumes. This folder is the staging area for tomorrow's t
 - [ ] Plan natural vehicle rarity and discovery; no direct cash rewards for sightings.
 - [ ] Review the California vertical slice, original vehicle models, day/night lighting and material quality.
 - [ ] Improve phone transitions, audio, camera feedback and the optional action-based tutorial.
-- [ ] Use ForgeGUI (10,000 credits reported by user) selectively for original reusable UI; review exports before integration.
+- [ ] ForgeGUI free credits are exhausted per user; prioritize Figma, reviewed skills and native UI. Existing approved image import may still work; verify. No paid generations.
 
 ## Priority 3 — Local AI development experiment
-- [ ] Collect PC GPU model, dedicated VRAM, CPU, RAM and free disk space.
+- [ ] User reports RTX 4070, Ryzen 9 and 32 GB RAM; verify desktop VRAM and free disk space.
 - [ ] Choose an appropriate local model and runtime (e.g. Ollama), based on measured hardware.
 - [ ] Evaluate a compatible coding agent (Claude Code CLI or OpenCode) with local-model support and MCP tools.
 - [ ] Connect only approved Roblox Studio MCP tools; start with read-only inspection on a backup/dev place. Confirm Rojo and Studio ownership boundaries.
@@ -34,7 +34,7 @@ Official references:
 - Confirm what actually works in Studio instead of assuming generated code is complete.
 - Report completed tasks, failures and next steps here or in focused follow-up documents.
 
-No implementation or local AI installation is implied by this agenda. Hardware and tool access are pending verification.
+No implementation or local AI installation is implied by this agenda. Hardware was reported; VRAM, local tool access and current Studio state remain pending verification.
 
 ## Required reading before implementation — external UI skills and Obsidian
 - [ ] Read [ForgeGUI alternatives and skill candidates](FORGEGUI_ALTERNATIVES.md). Review SyphoDev's Roblox UI skill first, then the grok-studio Roblox UI skill, Anthropic frontend-design, figrbx and the Roblox Studio Claude skill. Inspect licenses, dependencies, scripts and permissions, and request approval before installation. These are candidates, not yet approved or installed.
