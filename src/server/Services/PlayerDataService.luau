@@ -50,6 +50,7 @@ local function publish(player: Player, data: { [string]: any })
 	player:SetAttribute(PlayerStats.ClaimedNetWorth, data.ClaimedNetWorth)
 	player:SetAttribute(PlayerStats.Rank, info.Rank)
 	player:SetAttribute(PlayerStats.RankTitle, info.Title)
+	player:SetAttribute(PlayerStats.PostCount, data.Stats.PostsPublished)
 	player:SetAttribute(PlayerStats.PhotoCount, if type(data.Photos) == "table" then #data.Photos else 0)
 end
 
@@ -246,3 +247,4 @@ function PlayerDataService.start()
 end
 
 return PlayerDataService
+

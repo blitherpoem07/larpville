@@ -22,6 +22,7 @@ local ORDER = {
 	"LocationService",
 	"JobService",
 	"PhotoService",
+	"InstaLARPService",
 	"DevService", -- Studio-only hooks; inert on live servers
 }
 
@@ -68,3 +69,4 @@ if not RunService:IsStudio() and ServerStorage:GetAttribute("TestProfileKey") ~=
 end
 
 print(`[Boot] MAYBACHS BOUNCING server ready ({#loaded}/{#ORDER} services)`)
+

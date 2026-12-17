@@ -353,8 +353,7 @@ function HUDController.onPhoto(p: any)
 	if p.Result == "saved" and type(p.Name) == "string" then
 		local clout = if type(p.Clout) == "number" then p.Clout else 0
 		local xp = if type(p.XP) == "number" then p.XP else 0
-		local caption = if type(p.Caption) == "string" then `"{p.Caption}"` else ""
-		showToast(`+{clout} CLOUT · +{xp} LARP XP`, p.Name, `{caption} · saved to camera roll`)
+		showToast(`+{clout} CLOUT · +{xp} LARP XP`, p.Name, "Saved. Open InstaLARP to publish.")
 	elseif p.Result == "caught" and type(p.Name) == "string" then
 		showToast("CAUGHT LARPING", p.Name, if type(p.Text) == "string" then p.Text else nil)
 	elseif p.Result == "cooldown" then
@@ -375,6 +374,19 @@ function HUDController.start()
 	refresh()
 	local notify = Remotes.get("Notify") :: RemoteEvent
 	notify.OnClientEvent:Connect(onNotify)
+	local welcomed = false
+	local function welcome()
+		local state = player:GetAttribute(PlayerStats.DataStatus)
+		if not welcomed and (state == "ready" or state == "unsaved") then
+			welcomed = true
+			if player:GetAttribute(PlayerStats.PostCount) == 0 then
+				showToast("WELCOME TO BEVERLY HILLS", "Your first shift", "Open Phone > Jobs to find work.")
+			end
+		end
+	end
+	player:GetAttributeChangedSignal(PlayerStats.DataStatus):Connect(welcome)
+	welcome()
 end
 
 return HUDController
+

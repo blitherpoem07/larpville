@@ -13,6 +13,9 @@ local LIST: { [string]: { Class: string, Direction: string } } = {
 	Notify = { Class = "RemoteEvent", Direction = "ServerToClient" },
 	-- client -> server: phone camera shutter. No arguments; the server decides what was in the shot.
 	TakePhoto = { Class = "RemoteEvent", Direction = "ClientToServer" },
+	RequestInstaLARP = { Class = "RemoteEvent", Direction = "ClientToServer" },
+	PublishPhoto = { Class = "RemoteEvent", Direction = "ClientToServer" },
+	InstaLARPState = { Class = "RemoteEvent", Direction = "ServerToClient" },
 }
 
 local Remotes = {}
@@ -43,3 +46,4 @@ end
 Remotes.List = LIST
 
 return table.freeze(Remotes)
+

@@ -6,10 +6,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Economy = require(ReplicatedStorage.Shared.Config.Economy)
 
 local Schema = {}
-Schema.VERSION = 1
+Schema.VERSION = 2
 
 local TEMPLATE = {
-	Schema = 1,
+	Schema = 2,
 	-- Four independent progression stats.
 	Cash = Economy.StartingCash,
 	Clout = 0,
@@ -31,6 +31,8 @@ local TEMPLATE = {
 	OpportunityCooldowns = {},
 	-- Camera roll (capped by Domain.Opportunity.MAX_PHOTOS): { Id, At, Followers }.
 	Photos = {},
+	-- Published game records; oldest entries roll off, total posts remain in Stats.
+	Posts = {},
 	Stats = { JobsCompleted = 0, PostsPublished = 0, CashEarned = 0, PlaytimeSeconds = 0 },
 }
 
@@ -50,7 +52,11 @@ function Schema.newProfile(): { [string]: any }
 end
 
 -- Ordered steps: MIGRATIONS[n] upgrades data at version n to n + 1.
-local MIGRATIONS: { (data: { [string]: any }) -> () } = {}
+local MIGRATIONS: { (data: { [string]: any }) -> () } = {
+	[1] = function(data)
+		data.Posts = {}
+	end,
+}
 
 local function fillDefaults(data: { [string]: any }, template: { [string]: any })
 	for key, default in template do
@@ -82,3 +88,4 @@ function Schema.migrate(data: any): { [string]: any }
 end
 
 return table.freeze(Schema)
+

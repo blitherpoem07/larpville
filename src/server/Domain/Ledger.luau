@@ -45,6 +45,14 @@ function Ledger.addClout(data: any, amount: number): (boolean, string?)
 	return true, nil
 end
 
+function Ledger.addFollowers(data: any, amount: number): (boolean, string?)
+	if not Validate.isPositiveInteger(amount) then
+		return false, "invalid"
+	end
+	data.Followers = math.min(Economy.MaxFollowers, data.Followers + amount)
+	return true, nil
+end
+
 -- Pays the one-time cash reward for every rank reached but not yet rewarded.
 -- Idempotent: RankRewardsClaimed records the highest rank already paid.
 function Ledger.claimRankRewards(data: any): number
@@ -65,3 +73,4 @@ function Ledger.claimRankRewards(data: any): number
 end
 
 return table.freeze(Ledger)
+
