@@ -2,6 +2,9 @@
 
 **Start with [MASTER_SESSION_CHECKLIST.md](MASTER_SESSION_CHECKLIST.md) for the latest priorities, reference-first plan, new player research and asset pipeline.** Start here when development resumes. This folder is the staging area for tomorrow's tasks and new references. The [full design handoff](../CLAUDE_HANDOFF.md) is the source of truth for product direction.
 
+## Current session decision — no experimental installs
+The developer explicitly wants to postpone Sculta and newly suggested/test-candidate skills/plugins. Do not install, configure, benchmark or test these during this session. Defer YaeSkills, new MCPs, new local AI setups and other unapproved experimental tools as well unless the developer explicitly changes this decision. Existing verified tools and already-installed relevant skills may be reused. Keep candidate reviews as reference for a later session. Focus on Obsidian references, actual Studio audit, playable InstaLARP, Car Index, and visual improvements using current Blender/Figma/Studio/Rojo/GitHub setup. This decision supersedes earlier candidate-testing checklists and time estimates.
+
 ## Priority 1 — Playable core
 - [ ] Pull latest GitHub changes, inspect current Studio place and code; back up the place.
 - [ ] Implement or verify the InstaLARP photo → post → simulated views/likes/followers → fictional income loop.
@@ -14,7 +17,7 @@
 - [ ] Improve phone transitions, audio, camera feedback and the optional action-based tutorial.
 - [ ] ForgeGUI free credits are exhausted per user; prioritize Figma, reviewed skills and native UI. Existing approved image import may still work; verify. No paid generations.
 
-## Priority 3 — Local AI development experiment
+## Deferred backlog — local AI development experiment
 - [ ] User reports RTX 4070, Ryzen 9 and 32 GB RAM; verify desktop VRAM and free disk space.
 - [ ] Choose an appropriate local model and runtime (e.g. Ollama), based on measured hardware.
 - [ ] Evaluate a compatible coding agent (Claude Code CLI or OpenCode) with local-model support and MCP tools.
