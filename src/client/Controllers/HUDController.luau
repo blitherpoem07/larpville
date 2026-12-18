@@ -11,6 +11,7 @@ local CarsConfig = require(game:GetService("ReplicatedStorage").Shared.Config.Ca
 local PlayerStats = require(ReplicatedStorage.Shared.PlayerStats)
 local Progression = require(ReplicatedStorage.Shared.Progression)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Icons = require(ReplicatedStorage.Shared.UI.Icons)
 local Theme = require(ReplicatedStorage.Shared.UI.Theme)
 
 local player = Players.LocalPlayer
@@ -208,11 +209,18 @@ local function build()
 	})
 	banner.Parent = gui
 
+	-- Notifications get their own ScreenGui above the phone and camera (design system: Toasts 40).
+	local toastGui = make("ScreenGui", {
+		Name = "Toasts",
+		ResetOnSpawn = false,
+		DisplayOrder = 40,
+		ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets,
+	})
 	toastHolder = make("Frame", {
 		Name = "Toasts",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 44),
-		Size = UDim2.fromOffset(320, 300),
+		Position = UDim2.new(0.5, 0, 0, 12),
+		Size = UDim2.fromOffset(340, 300),
 		BackgroundTransparency = 1,
 	}, {
 		make("UIListLayout", {
@@ -221,7 +229,8 @@ local function build()
 			SortOrder = Enum.SortOrder.LayoutOrder,
 		}),
 	})
-	toastHolder.Parent = gui
+	toastHolder.Parent = toastGui
+	toastGui.Parent = player:WaitForChild("PlayerGui")
 
 	gui.Parent = player:WaitForChild("PlayerGui")
 end
@@ -251,54 +260,95 @@ local function refresh()
 	banner.Visible = player:GetAttribute(PlayerStats.DataStatus) == "unsaved"
 end
 
+-- shortcut: icon picked from the kicker text, upgrade to an explicit icon per Notify kind if kinds multiply.
+local ICON_RULES = {
+	{ "CAR INDEX", "car" },
+	{ "INSTALARP", "image" },
+	{ "DISCOVERED", "pin" },
+	{ "CAMERA", "camera" },
+	{ "CLOUT", "camera" },
+	{ "CAUGHT", "camera" },
+	{ "SHIFT", "briefcase" },
+	{ "CLIENT", "briefcase" },
+	{ "KEYS", "briefcase" },
+	{ "FIRED", "briefcase" },
+	{ "RANK", "check" },
+	{ "ACHIEVEMENT", "check" },
+}
+
+local function iconFor(kicker: string): string
+	local k = string.upper(kicker)
+	for _, rule in ICON_RULES do
+		if string.find(k, rule[1], 1, true) then
+			return rule[2]
+		end
+	end
+	return "phone"
+end
+
+local NOTE_W, NOTE_H = 330, 68
+local DROP_IN = TweenInfo.new(0.3, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+local RISE_OUT = TweenInfo.new(0.26, Enum.EasingStyle.Quint, Enum.EasingDirection.In)
+
+-- A phone-style notification: drops in from above, holds 3.5 s, rises away (vault motion spec).
 local function showToast(kicker: string, title: string, detail: string?)
-	local toast = make("Frame", {
-		Size = UDim2.fromOffset(300, 64),
-		BackgroundColor3 = Theme.Color.Black,
-		BackgroundTransparency = 1,
+	local C = Theme.Color
+	local slot = make("Frame", { Size = UDim2.fromOffset(NOTE_W, NOTE_H), BackgroundTransparency = 1 })
+	local note = make("CanvasGroup", {
+		Position = UDim2.fromOffset(0, -NOTE_H - 12),
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = C.Surface,
+		BackgroundTransparency = 0,
+		GroupTransparency = 1,
 	}, {
-		corner(Theme.Radius.Card),
-		stroke(Theme.Color.Gold, 0.3),
+		corner(UDim.new(0, 18)),
+		stroke(C.Champagne, 0.7),
 		text({
 			Name = "Kicker",
-			Position = UDim2.fromOffset(16, 9),
-			Size = UDim2.new(1, -32, 0, 12),
-			FontFace = Theme.Font.Label,
-			TextSize = 10,
-			TextColor3 = Theme.Color.Gold,
+			Position = UDim2.fromOffset(62, 10),
+			Size = UDim2.new(1, -74, 0, 12),
+			FontFace = Theme.Font.Medium,
+			TextSize = 9,
+			TextColor3 = C.Champagne,
 			Text = kicker,
 		}),
 		text({
 			Name = "Title",
-			Position = UDim2.fromOffset(16, 22),
-			Size = UDim2.new(1, -32, 0, 22),
-			FontFace = Theme.Font.Heavy,
-			TextSize = 18,
+			Position = UDim2.fromOffset(62, 24),
+			Size = UDim2.new(1, -74, 0, 18),
+			FontFace = Theme.Font.Label,
+			TextSize = 14,
+			TextColor3 = C.Text,
 			Text = title,
 		}),
 		text({
 			Name = "Detail",
-			Position = UDim2.fromOffset(16, 44),
-			Size = UDim2.new(1, -32, 0, 14),
-			TextSize = 12,
-			TextColor3 = Theme.Color.Silver,
+			Position = UDim2.fromOffset(62, 43),
+			Size = UDim2.new(1, -74, 0, 14),
+			FontFace = Theme.Font.Medium,
+			TextSize = 11,
+			TextColor3 = C.TextDim,
 			Text = detail or "",
 		}),
 	})
-	toast.Parent = toastHolder
-	TweenService:Create(toast, Theme.Motion.Base, { BackgroundTransparency = Theme.Transparency.Glass }):Play()
-	task.delay(4, function()
-		local fade = TweenService:Create(toast, Theme.Motion.Base, { BackgroundTransparency = 1 })
-		for _, d in toast:GetDescendants() do
-			if d:IsA("TextLabel") then
-				TweenService:Create(d, Theme.Motion.Base, { TextTransparency = 1 }):Play()
-			elseif d:IsA("UIStroke") then
-				TweenService:Create(d, Theme.Motion.Base, { Transparency = 1 }):Play()
-			end
-		end
-		fade:Play()
-		fade.Completed:Wait()
-		toast:Destroy()
+	local tile = make("Frame", {
+		Position = UDim2.fromOffset(12, 13),
+		Size = UDim2.fromOffset(42, 42),
+		BackgroundColor3 = C.Ink,
+	}, { corner(UDim.new(0, 10)), stroke(Color3.new(1, 1, 1), 0.9) })
+	local glyph = Icons.draw(iconFor(kicker), 24, C.Champagne)
+	glyph.Position = UDim2.fromOffset(9, 9)
+	glyph.Parent = tile
+	tile.Parent = note
+	note.Parent = slot
+	slot.Parent = toastHolder
+	TweenService:Create(note, DROP_IN, { Position = UDim2.new(), GroupTransparency = 0 }):Play()
+	task.delay(3.8, function()
+		local out =
+			TweenService:Create(note, RISE_OUT, { Position = UDim2.fromOffset(0, -NOTE_H - 12), GroupTransparency = 1 })
+		out:Play()
+		out.Completed:Wait()
+		slot:Destroy()
 	end)
 end
 
