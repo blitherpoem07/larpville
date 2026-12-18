@@ -317,90 +317,18 @@ end
 
 -- Home screen -------------------------------------------------------------------
 
-local SILHOUETTE = Color3.fromRGB(14, 11, 16)
-
--- A palm silhouette for the wallpaper: a leaning trunk and a drooping fan of fronds.
-local function palm(parent: Instance, x: number, baseY: number, height: number, lean: number)
-	local top = Vector2.new(x + math.sin(math.rad(lean)) * height, baseY - math.cos(math.rad(lean)) * height)
-	make("Frame", {
-		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.fromOffset(x + (top.X - x) / 2, baseY),
-		Size = UDim2.fromOffset(2.5, height),
-		Rotation = lean / 2,
-		BackgroundColor3 = SILHOUETTE,
-		BorderSizePixel = 0,
-	}).Parent =
-		parent
-	for i = 0, 10 do
-		local a = math.rad(-180 + i * 18 + (i % 2) * 6)
-		local len = 14 + (i % 3) * 4
-		local droop = math.abs(math.cos(a)) * 6
-		local tip = top + Vector2.new(math.cos(a) * len, math.sin(a) * len * 0.55 + droop)
-		local mid = (top + tip) / 2
-		make("Frame", {
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromOffset(mid.X, mid.Y),
-			Size = UDim2.fromOffset((tip - top).Magnitude + 2, 2.2),
-			Rotation = math.deg(math.atan2(tip.Y - top.Y, tip.X - top.X)),
-			BackgroundColor3 = SILHOUETTE,
-			BorderSizePixel = 0,
-		}, { corner(UDim.new(1, 0)) }).Parent =
-			parent
-	end
-end
+local WALLPAPER = "rbxassetid://95256572148416" -- assets/ui/renders/wallpaper/phone_wallpaper_v1.png
 
 local function wallpaper(parent: Instance)
-	local w = make("Frame", {
+	make("ImageLabel", {
 		Name = "Wallpaper",
 		Size = UDim2.fromScale(1, 1),
-		BackgroundColor3 = Color3.new(1, 1, 1),
+		BackgroundColor3 = Color3.fromRGB(43, 36, 54), -- shows while the image loads
 		BorderSizePixel = 0,
-	}, {
-		make("UIGradient", {
-			Rotation = 90,
-			Color = ColorSequence.new({
-				ColorSequenceKeypoint.new(0, Color3.fromRGB(43, 36, 54)),
-				ColorSequenceKeypoint.new(0.5, Color3.fromRGB(107, 74, 82)),
-				ColorSequenceKeypoint.new(0.62, Color3.fromRGB(150, 98, 86)),
-				ColorSequenceKeypoint.new(0.78, Color3.fromRGB(58, 42, 48)),
-				ColorSequenceKeypoint.new(1, Color3.fromRGB(14, 12, 16)),
-			}),
-		}),
-	})
-	-- hills with a few city lights, then palms in front
-	for _, h in { { -60, 318, 260, 120 }, { 120, 330, 320, 120 } } do
-		make("Frame", {
-			Position = UDim2.fromOffset(h[1], h[2]),
-			Size = UDim2.fromOffset(h[3], h[4]),
-			BackgroundColor3 = Color3.fromRGB(24, 19, 26),
-			BorderSizePixel = 0,
-		}, { corner(UDim.new(1, 0)) }).Parent =
-			w
-	end
-	local rng = Random.new(7)
-	for _ = 1, 26 do
-		make("Frame", {
-			Position = UDim2.fromOffset(rng:NextNumber(10, 270), rng:NextNumber(330, 360)),
-			Size = UDim2.fromOffset(1.5, 1.5),
-			BackgroundColor3 = C.ChampagneBright,
-			BackgroundTransparency = rng:NextNumber(0.1, 0.6),
-			BorderSizePixel = 0,
-		}).Parent =
-			w
-	end
-	make("Frame", {
-		Position = UDim2.fromOffset(0, 352),
-		Size = UDim2.new(1, 0, 1, -352),
-		BackgroundColor3 = SILHOUETTE,
-		BorderSizePixel = 0,
+		Image = WALLPAPER,
+		ScaleType = Enum.ScaleType.Crop,
 	}).Parent =
-		w
-	for _, p in
-		{ { 34, 360, 150, -6 }, { 74, 360, 112, 5 }, { 196, 360, 168, 4 }, { 246, 360, 120, -8 }, { 140, 360, 84, 2 } }
-	do
-		palm(w, p[1], p[2], p[3], p[4])
-	end
-	w.Parent = parent
+		parent
 end
 
 local function appTile(
@@ -734,10 +662,16 @@ local function buildCars()
 			corner(UDim.new(0, 6)),
 			make("UIGradient", {
 				Rotation = 90,
-				Color = ColorSequence.new(Color3.fromRGB(46, 46, 52), Color3.fromRGB(17, 17, 20)),
+				Color = ColorSequence.new(Color3.fromRGB(96, 94, 104), Color3.fromRGB(34, 33, 38)),
 			}),
 		})
-		local glyph = icon(thumb, "car", 38, C.TextFaint, UDim2.fromOffset(23, 4))
+		local glyph = make("ImageLabel", {
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1,
+			Image = car.Thumb,
+			ScaleType = Enum.ScaleType.Fit,
+		})
+		glyph.Parent = thumb
 		thumb.Parent = row
 		local name = label({
 			Position = UDim2.fromOffset(102, 12),
@@ -1159,8 +1093,10 @@ function PhoneController.refreshCars()
 		row.Name.Text = if seen then car.Name else "???"
 		row.Name.TextColor3 = if seen then C.Text else C.TextDim
 		row.Class.Text = if seen then car.Class else "Undiscovered"
-		Icons.tint(row.Glyph, if seen then row.Color else C.TextFaint)
-		row.Thumb.BackgroundTransparency = if seen then 0 else 0.55
+		-- locked cars show only their silhouette
+		row.Glyph.ImageColor3 = if seen then Color3.new(1, 1, 1) else Color3.new(0, 0, 0)
+		row.Glyph.ImageTransparency = if seen then 0 else 0.1
+		-- (the thumb tile is a lighter studio grey so a black silhouette still reads)
 	end
 	carCount.Text = `{attr(PlayerStats.CarsFound)} of {#CarsConfig.List}`
 end

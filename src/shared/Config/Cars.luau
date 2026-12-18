@@ -39,6 +39,7 @@ local RARITY: { [string]: Rarity } = {
 local LIST: { Car } = {
 	{
 		Id = "sunline_cab",
+		Thumb = "rbxassetid://79723228389188", -- Car Index thumbnail (assets/ui/renders/car_thumbs)
 		Class = "City Taxi",
 		Name = "Sunline Cab",
 		Maker = "Sunline",
@@ -48,6 +49,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "pacific_hatch",
+		Thumb = "rbxassetid://79756402484269", -- Car Index thumbnail (assets/ui/renders/car_thumbs)
 		Class = "City Hatch",
 		Name = "Pacific Hatch",
 		Maker = "Coastline",
@@ -57,6 +59,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "marlowe_es",
+		Thumb = "rbxassetid://121799996148157", -- Car Index thumbnail (assets/ui/renders/car_thumbs)
 		Class = "Executive Sedan",
 		Name = "Marlowe ES",
 		Maker = "Marlowe",
@@ -66,6 +69,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "halden_cruiser",
+		Thumb = "rbxassetid://93370660804157", -- Car Index thumbnail (assets/ui/renders/car_thumbs)
 		Class = "Luxury SUV",
 		Name = "Halden Cruiser",
 		Maker = "Halden",
@@ -75,6 +79,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "orsini_strada",
+		Thumb = "rbxassetid://136802722559782", -- Car Index thumbnail (assets/ui/renders/car_thumbs)
 		Class = "Grand Tourer",
 		Name = "Orsini Strada GT",
 		Maker = "Orsini",
@@ -84,6 +89,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "kessler_vento",
+		Thumb = "rbxassetid://110708538048663", -- Car Index thumbnail (assets/ui/renders/car_thumbs)
 		Class = "Sports Coupe",
 		Name = "Kessler Vento",
 		Maker = "Kessler",
@@ -93,6 +99,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "velmont_aria",
+		Thumb = "rbxassetid://106336278857214", -- Car Index thumbnail (assets/ui/renders/car_thumbs)
 		Class = "Supercar",
 		Name = "Velmont Aria Coupe",
 		Maker = "Velmont",
@@ -102,6 +109,7 @@ local LIST: { Car } = {
 	},
 	{
 		Id = "velmont_sovereign_600",
+		Thumb = "rbxassetid://95440124966063", -- Car Index thumbnail (assets/ui/renders/car_thumbs)
 		Class = "Luxury SUV",
 		Name = "Velmont Sovereign 600",
 		Maker = "Velmont",
